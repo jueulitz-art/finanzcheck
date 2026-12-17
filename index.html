@@ -35,7 +35,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Arial,sans-
 input{accent-color:var(--blue);margin-top:5px;flex:0 0 auto}
 .go{border:0;background:var(--blue);color:white;font-weight:700;font-size:17px;padding:14px 20px;border-radius:30px;cursor:pointer}
 .go:hover{filter:brightness(1.12)}
-.result{display:none;margin-top:22px;background:var(--sky);padding:22px;border-radius:14px}
+.result{display:none;margin-top:22px;background:var(--sky);padding:22px;border-radius:14px;scroll-margin-top:24px}
 .result.show{display:block}
 .result h3{margin:0 0 10px;font-size:23px}
 .result p{margin:0 0 12px}
@@ -198,7 +198,7 @@ document.getElementById('quiz').addEventListener('submit', function(e) {
 
   const r = document.getElementById('result');
   r.classList.add('show');
-  r.scrollIntoView({behavior:'smooth', block:'center'});
+  r.scrollIntoView({behavior:'smooth', block:'start'});
 });
 </script>
 </body>
