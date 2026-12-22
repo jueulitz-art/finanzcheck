@@ -201,14 +201,50 @@ function hideConsent() {
   consentBox.hidden = true;
   consentBackdrop.classList.remove('show');
 }
+let umamiLoadPromise = null;
 function loadUmami() {
-  if (document.getElementById('umami-tracker')) return;
-  const script = document.createElement('script');
-  script.id = 'umami-tracker';
-  script.defer = true;
-  script.src = UMAMI_SRC;
-  script.setAttribute('data-website-id', UMAMI_ID);
-  document.head.appendChild(script);
+  if (window.umami && typeof window.umami.track === 'function') {
+    return Promise.resolve(true);
+  }
+  if (umamiLoadPromise) return umamiLoadPromise;
+
+  umamiLoadPromise = new Promise((resolve) => {
+    let settled = false;
+    const finish = (loaded) => {
+      if (settled) return;
+      settled = true;
+      resolve(loaded);
+    };
+
+    let script = document.getElementById('umami-tracker');
+    if (!script) {
+      script = document.createElement('script');
+      script.id = 'umami-tracker';
+      script.defer = true;
+      script.src = UMAMI_SRC;
+      script.setAttribute('data-website-id', UMAMI_ID);
+      script.onload = () => finish(!!(window.umami && typeof window.umami.track === 'function'));
+      script.onerror = () => finish(false);
+      document.head.appendChild(script);
+    } else {
+      script.addEventListener('load', () => finish(!!(window.umami && typeof window.umami.track === 'function')), { once: true });
+      script.addEventListener('error', () => finish(false), { once: true });
+    }
+
+    // Do not leave callers waiting forever if a blocker or network issue prevents loading.
+    window.setTimeout(() => finish(!!(window.umami && typeof window.umami.track === 'function')), 10000);
+  });
+
+  return umamiLoadPromise;
+}
+
+async function trackUmamiEvent(eventName) {
+  // Respect the visitor's choice: never send events without explicit opt-in.
+  if (localStorage.getItem(CONSENT_KEY) !== 'accepted') return false;
+  const loaded = await loadUmami();
+  if (!loaded || !window.umami || typeof window.umami.track !== 'function') return false;
+  window.umami.track(eventName);
+  return true;
 }
 function saveConsent(value) {
   localStorage.setItem(CONSENT_KEY, value);
@@ -238,14 +274,16 @@ const quizForm = document.getElementById('quiz');
 quizForm.addEventListener('change', function(e) {
   if (!finanzcheckStarted && e.target.matches('input[type="radio"]')) {
     finanzcheckStarted = true;
-    if (window.umami) window.umami.track('finanzcheck_start');
+    trackUmamiEvent('finanzcheck_start');
   }
 });
 
 // Track appointment-link clicks without sending quiz answers or personal data.
 document.querySelectorAll('a[href*="onesty.de/beratungstermin/"]').forEach(function(link) {
   link.addEventListener('click', function() {
-    if (window.umami) window.umami.track('beratung_click');
+    // The appointment link opens in a new tab; wait for Umami to finish loading
+    // before sending the event. The current page remains open during this process.
+    trackUmamiEvent('beratung_click');
   });
 });
 
@@ -265,7 +303,7 @@ quizForm.addEventListener('submit', function(e) {
   loading.scrollIntoView({behavior:'smooth', block:'center'});
 
   window.setTimeout(function() {
-    if (window.umami) window.umami.track('finanzcheck_complete');
+    trackUmamiEvent('finanzcheck_complete');
 
   const goals = {
     freedom: 'Mehr finanzielle Freiheit und Gestaltungsspielraum sind dir wichtig.',
