@@ -8,9 +8,12 @@
 <style>
 :root{--blue:#123b67;--navy:#0d2944;--sky:#dcecf5;--pale:#edf4f8;--yellow:#f2c879;--gold:#eab64f;--paper:#f3f6fa;--ink:#172e45;--muted:#586d7f;--white:#fffdf9;--line:#dce5eb}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:18px}
-body{margin:0;background:#f2f5f8;color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-.wrap{max-width:900px;margin:0 auto;padding:24px 22px 64px}
+html{scroll-behavior:smooth;scroll-padding-top:88px}#start,#kennenlernen,#check,#kontakt{scroll-margin-top:88px}
+body{margin:0;background:linear-gradient(180deg,#eaf0f5 0,#f5f7f9 280px);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:14px 18px calc(150px + env(safe-area-inset-bottom))}
+.appbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 4px 14px;background:#f0f4f7eF;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.app-brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:-.2px}.app-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--navy);color:var(--yellow);font-size:13px;letter-spacing:.3px;box-shadow:0 4px 12px #0d294426}.app-status{font-size:12px;font-weight:700;color:var(--blue);background:#dceaf2;border:1px solid #c9dce8;border-radius:999px;padding:6px 11px}
+.app-tabs{position:fixed;pointer-events:auto;touch-action:manipulation;z-index:90;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(460px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px;background:#ffffffed;border:1px solid #dce5eb;border-radius:22px;box-shadow:0 12px 34px #10263c2b;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 .hero{background:linear-gradient(145deg,#123b67 0%,#0d2944 100%);color:var(--white);border-radius:26px;padding:48px 46px 38px;position:relative;overflow:hidden;box-shadow:0 18px 44px #0d29441c}
 .hero:before{content:"";position:absolute;width:380px;height:380px;right:-170px;top:-210px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
 .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--yellow),#f7dda1 55%,transparent)}
@@ -23,7 +26,7 @@ body{margin:0;background:#f2f5f8;color:var(--ink);font:16px/1.65 Inter,ui-sans-s
 .hero-actions{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;background:var(--yellow);color:#163553;font-weight:800;text-decoration:none;padding:13px 22px;border-radius:999px;box-shadow:0 5px 0 #bd913d40;transition:transform .18s ease,filter .18s ease}
 .pill:hover{transform:translateY(-2px);filter:brightness(1.03)}.hero-actions .pill{margin-top:0}.hero .hero-secondary{background:transparent;color:#fff;border:1px solid #b8d7e8;box-shadow:none}.hero .hero-secondary:hover{background:#ffffff12}
-.section{background:var(--white);border:1px solid #e6ebef;border-radius:22px;padding:34px;margin-top:20px;box-shadow:0 10px 30px #173b5f0a}
+.section{background:var(--white);border:1px solid #e6ebef;border-radius:24px;padding:30px;margin-top:15px;box-shadow:0 10px 30px #173b5f0a}
 .section h2{font-size:clamp(25px,4vw,32px);line-height:1.16;letter-spacing:-.7px;margin:5px 0 10px;color:#132f4b}
 .hint{color:var(--muted);margin:0 0 23px;max-width:720px}
 .video-section{display:grid;grid-template-columns:1fr;gap:20px;align-items:center}.video-copy{max-width:720px}.reel-frame{max-width:460px;width:100%;margin:0 auto;border-radius:20px;overflow:hidden;background:#101820;min-height:440px;display:flex;align-items:stretch;justify-content:center;box-shadow:0 14px 28px #10263c20}.video-action{text-align:center;max-width:620px;margin:0 auto}.video-action p{margin:0 0 14px;color:var(--muted)}.video-action .pill{margin-top:0}.text-link{display:block;margin-top:12px;color:var(--blue);font-size:14px;font-weight:700;text-decoration:none}
@@ -34,23 +37,106 @@ body{margin:0;background:#f2f5f8;color:var(--ink);font:16px/1.65 Inter,ui-sans-s
 .instagram-link .play{display:grid;place-items:center;width:70px;height:70px;border:2px solid #fff9;border-radius:50%;background:var(--yellow);color:var(--blue);font-size:25px;font-weight:800;box-shadow:0 0 0 9px #ffffff14}
 .instagram-link strong{font-size:18px}.instagram-link span:last-child{font-size:13px;color:#d8e8f3}
 #check{background:#fff;border-top:4px solid var(--blue)}
-.q{padding:23px 0;border-top:1px solid var(--line)}.q h3{font-size:19px;line-height:1.35;margin:0 0 13px;color:#183b5b}
-.opts{display:grid;gap:10px}.question-hint{margin:-7px 0 13px;color:var(--muted);font-size:14px}
+.app-tabs a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;color:#6b7d8c;text-decoration:none;font-size:10px;font-weight:700;line-height:1.2;padding:7px 4px;border-radius:12px}.app-tabs a span{font-size:18px;line-height:1.2}.app-tabs a.active,.app-tabs a:focus-visible{color:var(--blue);background:#e8f1f6;outline:none}
+.q{padding:20px;margin:18px 0 0;border:1px solid #e4ebf0;border-radius:17px;background:#fbfcfd;box-shadow:0 5px 16px #173b5f08}.q:first-of-type{margin-top:0}.q h3{font-size:19px;line-height:1.35;margin:0 0 13px;color:#183b5b}
+.quiz-progress{position:sticky;top:62px;z-index:20;margin:0 -4px 18px;padding:13px 14px;background:#ffffffed;border:1px solid #e2eaf0;border-radius:15px;box-shadow:0 6px 18px #173b5f0d;backdrop-filter:blur(14px)}.quiz-progress-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px;font-size:12px;font-weight:800;color:var(--blue)}.progress-track{height:7px;border-radius:99px;background:#e6edf2;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),#6e9fbd);border-radius:99px;transition:width .25s ease}.opts{display:grid;gap:10px}.question-hint{margin:-7px 0 13px;color:var(--muted);font-size:14px}
 .opt{display:flex;gap:12px;align-items:flex-start;background:#f5f8fa;border:1px solid #e1e8ed;padding:14px 16px;border-radius:13px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}.opt:hover{border-color:#a9c2d5;transform:translateY(-1px)}.opt:has(input:checked){border-color:#6d9bb9;background:#e8f2f8;box-shadow:inset 3px 0 0 var(--yellow)}
 .opt input{width:18px;height:18px;accent-color:var(--blue);margin:4px 0 0;flex:0 0 auto}input{accent-color:var(--blue)}
 .go{border:0;background:var(--yellow);color:#173553;font-weight:800;font-size:17px;padding:15px 25px;border-radius:999px;cursor:pointer;box-shadow:0 5px 0 #bd913d40;transition:transform .18s}.go:hover{transform:translateY(-2px)}
 .result{display:none;margin-top:25px;background:#f2f7fa;padding:28px;border:1px solid #dce8ef;border-top:4px solid var(--blue);border-radius:17px}.result.show{display:block}.result-copy p{margin:0 0 14px}.result-copy p:last-child{margin-bottom:0}.result h3{margin:5px 0 14px;font-size:clamp(25px,4vw,32px);line-height:1.2;color:#123b67}.result p{margin:0 0 12px}.result .result-label{font-weight:800;color:#173b5f}.takeaway{margin-top:22px;padding:22px 23px;background:#fff5dc;border:1px solid #f1d99f;border-left:5px solid var(--yellow);border-radius:14px}.takeaway p{margin:8px 0 0}.result .invite{background:#fff;padding:22px;border:1px solid #e2e9ee;border-radius:14px;margin-top:20px}.result a{color:var(--blue);font-weight:800}.result .invite .pill{color:#173553}
 .analysis-loading{display:none;margin-top:22px;padding:24px 18px;border:1px solid #dce5ec;border-radius:14px;background:#f7fafc;text-align:center}.analysis-loading.show{display:block}.loader-spinner{width:38px;height:38px;margin:0 auto 13px;border:4px solid #d7e3ec;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}.analysis-loading strong{display:block;color:var(--blue);font-size:17px}.analysis-loading p{margin:5px 0 0;color:var(--muted);font-size:14px}@keyframes spin{to{transform:rotate(360deg)}}
+.app-tabs a:active{transform:scale(.96);background:#e8f1f6}.section,.hero{animation:rise-in .45s ease both}@keyframes rise-in{from{opacity:.0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}.loader-spinner{animation:none;border-top-color:var(--blue)}}
 .next{background:linear-gradient(135deg,#eaf2f7,#f7fafc);border-top:3px solid var(--yellow)}
 .footer{font-size:13px;color:var(--muted);padding:24px 8px}.footer strong{color:var(--ink)}.footer a{color:var(--blue);font-weight:700}#privacy-settings{border:0;background:none;padding:0;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer}
 .consent-backdrop{position:fixed;inset:0;background:#0b1c2b66;z-index:1000;display:none}.consent-backdrop.show{display:block}.consent-box{position:fixed;z-index:1001;left:50%;bottom:18px;transform:translateX(-50%);width:min(720px,calc(100% - 24px));background:#fffdf9;color:var(--ink);border:1px solid #d9e0e6;border-radius:18px;box-shadow:0 12px 40px #10263c35;padding:22px}.consent-box[hidden]{display:none}.consent-box h2{font-size:21px;margin:0 0 8px}.consent-box p{font-size:14px;line-height:1.5;margin:0 0 12px;color:var(--muted)}.consent-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.consent-actions button{flex:1 1 190px;border:1px solid var(--blue);border-radius:28px;padding:12px 16px;font-weight:700;font-size:15px;cursor:pointer}.consent-actions .accept{background:var(--blue);color:#fff}.consent-actions .reject{background:#fff;color:var(--blue)}.consent-box a{color:var(--blue);font-weight:700}
-@media(max-width:650px){.wrap{padding:12px 11px 38px}.hero{padding:32px 23px 29px;border-radius:21px}.hero h1{font-size:clamp(37px,10vw,49px);letter-spacing:-1.6px}.hero p{font-size:18px}.hero .intro{font-size:15px}.hero-flow{grid-template-columns:1fr;gap:2px;padding:12px}.flow-item{padding:7px 8px}.flow-arrow{transform:rotate(90deg);font-size:16px;line-height:1}.hero-actions{display:grid;grid-template-columns:1fr}.hero-actions .pill{width:100%}.section{padding:25px 19px;margin-top:14px;border-radius:19px}.video-section{grid-template-columns:1fr;gap:20px}.video-copy{order:0}.reel-frame{max-width:460px;min-height:380px}.instagram-link{min-height:380px}.result{padding:21px 17px}.takeaway,.result .invite{padding:18px}.go{width:100%}.consent-box{bottom:8px;padding:18px}.consent-actions{display:grid}.consent-actions button{width:100%}}
+@media(max-width:650px){html{scroll-padding-top:76px}#start,#kennenlernen,#check,#kontakt{scroll-margin-top:76px}.wrap{padding:8px 12px calc(132px + env(safe-area-inset-bottom))}.appbar{margin:0 -1px;padding:8px 3px 12px}.app-tabs{bottom:max(8px,env(safe-area-inset-bottom));width:calc(100% - 20px);padding:7px}.hero{padding:32px 23px 29px;border-radius:21px}.hero h1{font-size:clamp(37px,10vw,49px);letter-spacing:-1.6px}.hero p{font-size:18px}.hero .intro{font-size:15px}.hero-flow{grid-template-columns:1fr;gap:2px;padding:12px}.flow-item{padding:7px 8px}.flow-arrow{transform:rotate(90deg);font-size:16px;line-height:1}.hero-actions{display:grid;grid-template-columns:1fr}.hero-actions .pill{width:100%}.section{padding:24px 18px;margin-top:13px;border-radius:21px}.video-section{grid-template-columns:1fr;gap:20px}.video-copy{order:0}.reel-frame{max-width:460px;min-height:380px}.instagram-link{min-height:380px}.result{padding:21px 17px}.takeaway,.result .invite{padding:18px}.go{width:100%}.consent-box{bottom:8px;padding:18px}.consent-actions{display:grid}.consent-actions button{width:100%}}
+
+/* Farb-Feinschliff: helle Banking-Optik mit Navy und warmen Goldakzenten */
+:root{
+  --blue:#173f68;--navy:#102d49;--sky:#e5f0f7;--pale:#f2f7fa;
+  --yellow:#e8bd67;--gold:#d9a947;--paper:#f5f8fb;--ink:#18334b;
+  --muted:#607487;--white:#ffffff;--line:#dce6ee;
+}
+body{background:linear-gradient(180deg,#edf3f8 0,#f7f9fb 320px);}
+.appbar{background:#f5f8fbeF;}
+.app-mark{background:var(--navy);color:#f4d28d;}
+.app-status{color:#244d70;background:#e8f1f7;border-color:#d4e2ec;}
+.hero{
+  background:linear-gradient(145deg,#ffffff 0%,#f0f6fa 100%);
+  color:var(--ink);border:1px solid #dfe9f0;
+  box-shadow:0 16px 38px #173b5f12;
+}
+.hero:before{border-color:#173f6818;box-shadow:0 0 0 35px #173f6807,0 0 0 75px #173f6805;}
+.hero:after{height:4px;background:linear-gradient(90deg,#d9a947,#f1d69b 58%,transparent);}
+.kicker{color:#a87925;}
+.hero h1{color:#153653;}
+.hero p{color:#405c73;}
+.hero .intro{color:#60788c;}
+.flow-caption{color:#9a7028;}
+.hero-flow{background:#ffffff;border-color:#dbe6ed;color:var(--ink);box-shadow:0 5px 16px #173b5f08;}
+.flow-item strong{color:#173f68;}
+.flow-item span{color:#647b8e;}
+.flow-arrow{color:#c28d2f;}
+.pill,.go{background:linear-gradient(180deg,#f1d18f,#e6b95e);color:#183650;}
+.pill{box-shadow:0 4px 0 #c99d4d40;}
+.hero .hero-secondary{background:#fff;color:#21496b;border:1px solid #cbdce8;box-shadow:none;}
+.hero .hero-secondary:hover{background:#edf4f8;}
+.section{background:#fff;border-color:#e2eaf0;}
+.section h2{color:#173b5c;}
+#check{background:#fff;border-top:4px solid #d9ad57;}
+.app-tabs{background:#fffffff2;border-color:#dce6ed;box-shadow:0 12px 34px #10263c1c;}
+.app-tabs a{color:#718496;}
+.app-tabs a.active,.app-tabs a:focus-visible{color:#173f68;background:#f8edda;}
+.app-tabs a:active{background:#f8edda;}
+.q{background:#fbfdfe;border-color:#e1eaf0;}
+.q h3{color:#214665;}
+.opt{background:#f7fafc;border-color:#e1e9ef;}
+.opt:has(input:checked){border-color:#cba45d;background:#fff9ed;box-shadow:inset 3px 0 0 #d9ad57;}
+.opt input,input{accent-color:#173f68;}
+.progress-track{background:#e8eef3;}
+.progress-fill{background:linear-gradient(90deg,#173f68,#80a9c5);}
+.result{background:#f4f8fb;border-color:#dfe9f0;border-top-color:#d9ad57;}
+.result h3,.result .result-label{color:#173f68;}
+.takeaway{background:#fff8e9;border-color:#efdfbb;border-left-color:#d9ad57;}
+.next{background:linear-gradient(135deg,#edf4f8,#fff);border-top-color:#d9ad57;}
+.text-link,.footer a,#privacy-settings{color:#214d72;}
+.consent-box{background:#fff;border-color:#dfe7ed;}
+.consent-actions button{border-color:#214d72;}
+.consent-actions .accept{background:#214d72;color:#fff;}
+.consent-actions .reject{background:#fff;color:#214d72;}
+.instagram-link{background:radial-gradient(circle at 75% 15%,#426b8a 0,#214d72 45%,#102d49 100%);}
+@media(max-width:650px){
+ .hero{background:linear-gradient(160deg,#fff 0%,#eff5f9 100%);}
+}
+
+/* Navy stärker integriert: klare Markenflächen, weiterhin helle Leseflächen */
+.appbar{background:linear-gradient(110deg,#102d49,#173f68);color:#fff;padding:10px 14px;border-radius:16px;box-shadow:0 7px 20px #102d4920}
+.app-brand{color:#fff}.app-mark{background:#fff;color:#173f68;box-shadow:none}.app-status{background:#e8eef4;color:#173f68;border-color:#d6e1ea}
+.hero{background:linear-gradient(145deg,#173f68 0%,#102d49 100%);color:#fff;border-color:#102d49;box-shadow:0 18px 38px #102d4930}
+.hero:before{border-color:#ffffff24;box-shadow:0 0 0 35px #ffffff0b,0 0 0 75px #ffffff08}
+.kicker,.flow-caption{color:#f0cf88}.hero h1{color:#fff}.hero p{color:#e8f0f6}.hero .intro{color:#cbdbe8}
+.hero-flow{background:#ffffff12;border-color:#ffffff30;color:#fff;box-shadow:none}.flow-item strong{color:#fff}.flow-item span{color:#d5e2ec}.flow-arrow{color:#f0cf88}
+.hero .hero-secondary{background:#ffffff12;color:#fff;border-color:#ffffff70}.hero .hero-secondary:hover{background:#ffffff20}
+.section{background:linear-gradient(180deg,#fff 0%,#f4f8fb 100%);border-color:#d9e5ee;box-shadow:0 10px 28px #102d490d}
+.section h2{color:#102f4c}.section .kicker{color:#a87925}
+#check{border-top:5px solid #173f68;background:linear-gradient(180deg,#eaf1f6 0,#fff 115px)}
+.quiz-progress{background:#173f68;border-color:#173f68;color:#fff;box-shadow:0 8px 20px #102d4920}.quiz-progress-top{color:#fff}.progress-track{background:#ffffff35}.progress-fill{background:linear-gradient(90deg,#f0cf88,#fff0c8)}
+.q{background:#f2f6f9;border-color:#d7e3ec}.q h3{color:#173f68}.opt{background:#fff;border-color:#d7e3ec}.opt:has(input:checked){background:#eaf2f8;border-color:#173f68;box-shadow:inset 4px 0 0 #d9ad57}
+.app-tabs{background:#102d49;border-color:#102d49;box-shadow:0 12px 34px #102d4940}.app-tabs a{color:#c5d4e0}.app-tabs a.active,.app-tabs a:focus-visible{color:#173f68;background:#f0cf88}.app-tabs a:active{background:#f0cf88}
+.result{background:#edf4f8;border-color:#d5e2eb;border-top-color:#173f68}.result h3,.result .result-label{color:#102d49}.next{background:linear-gradient(135deg,#e4edf4,#f8fafc);border-top-color:#173f68}
+.footer{color:#607487}.footer strong{color:#102d49}
+@media(max-width:650px){.appbar{border-radius:13px;margin:0 0 8px}.hero{background:linear-gradient(160deg,#173f68 0%,#102d49 100%)}}
+
 </style>
 </head>
 <body>
 <main class="wrap">
-  <section class="hero">
+  <header class="appbar">
+    <a class="app-brand" href="#start" aria-label="Zum Anfang"><span class="app-mark">JE</span><span>Finanz-Check</span></a>
+    <span class="app-status">In ca. 3 Minuten</span>
+  </header>
+  <section class="hero" id="start">
     <div class="kicker">Ein klarer Blick auf dein Geld</div>
     <h1>Hoffen ist kein Finanzplan.</h1>
     <p>Dein Einkommen schafft Möglichkeiten. Kommt davon genug bei deinen Zielen an?</p>
@@ -92,6 +178,10 @@ body{margin:0;background:#f2f5f8;color:var(--ink);font:16px/1.65 Inter,ui-sans-s
   <section class="section" id="check">
     <h2>Drei Fragen. Ein klarer erster Blick.</h2>
     <p class="hint">Drei kurze Fragen zu deinen Zielen und deiner aktuellen Situation. Bei Frage 1 und 3 kannst du mehrere Antworten auswählen. Keine Kontodaten – deine Antworten bleiben auf deinem Gerät.</p>
+    <div class="quiz-progress" aria-live="polite">
+      <div class="quiz-progress-top"><span id="progress-label">Dein Finanz-Check</span><span id="progress-count">0 von 3</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
     <form id="quiz">
       <div class="q">
         <h3>1. Was ist dir für deine Zukunft besonders wichtig?</h3>
@@ -170,6 +260,12 @@ body{margin:0;background:#f2f5f8;color:var(--ink);font:16px/1.65 Inter,ui-sans-s
     <p><a href="./impressum.html">Impressum</a> · <a href="./datenschutz.html">Datenschutz</a> · <button id="privacy-settings" type="button">Datenschutzeinstellungen</button></p>
   </footer>
 </main>
+<nav class="app-tabs" aria-label="Hauptnavigation">
+  <a href="#start" class="active"><span aria-hidden="true">⌂</span>Start</a>
+  <a href="#kennenlernen"><span aria-hidden="true">♡</span>Über mich</a>
+  <a href="#check"><span aria-hidden="true">✓</span>Check</a>
+  <a href="#kontakt"><span aria-hidden="true">✉</span>Kontakt</a>
+</nav>
 <div class="consent-backdrop" id="consent-backdrop"></div>
 <section class="consent-box" id="consent-box" role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-description" hidden>
   <h2 id="consent-title">Deine Privatsphäre ist uns wichtig.</h2>
@@ -181,6 +277,58 @@ body{margin:0;background:#f2f5f8;color:var(--ink);font:16px/1.65 Inter,ui-sans-s
   </div>
 </section>
 <script>
+// Robust app-style bottom navigation: reliable taps + active section state.
+const appTabLinks = Array.from(document.querySelectorAll('.app-tabs a'));
+const appSections = ['start','kennenlernen','check','kontakt']
+  .map(id => document.getElementById(id)).filter(Boolean);
+
+function setActiveTab(id) {
+  appTabLinks.forEach(link => {
+    const active = link.getAttribute('href') === '#' + id;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+// Handle taps explicitly instead of relying on browser-specific anchor behavior.
+appTabLinks.forEach(link => {
+  link.addEventListener('click', event => {
+    const id = (link.getAttribute('href') || '').slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    setActiveTab(id);
+    history.replaceState(null, '', '#' + id);
+    target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
+});
+
+// Determine the active tab from the section nearest the upper reading area.
+let navTicking = false;
+function updateActiveTabFromScroll() {
+  navTicking = false;
+  const marker = Math.min(window.innerHeight * 0.32, 250);
+  let current = appSections[0];
+  for (const section of appSections) {
+    if (section.getBoundingClientRect().top <= marker) current = section;
+    else break;
+  }
+  if (current) setActiveTab(current.id);
+}
+window.addEventListener('scroll', () => {
+  if (!navTicking) {
+    navTicking = true;
+    window.requestAnimationFrame(updateActiveTabFromScroll);
+  }
+}, { passive: true });
+window.addEventListener('resize', updateActiveTabFromScroll, { passive: true });
+window.addEventListener('hashchange', () => {
+  const id = location.hash.slice(1);
+  if (appSections.some(section => section.id === id)) setActiveTab(id);
+});
+updateActiveTabFromScroll();
+
 const UMAMI_SRC = 'https://cloud.umami.is/script.js';
 const UMAMI_ID = 'd1b527b0-5d7e-4e72-bb99-d51854e9bae8';
 const CONSENT_KEY = 'finanzcheck_umami_consent_v1';
@@ -265,6 +413,21 @@ else if (savedConsent !== 'rejected') showConsent();
 
 let finanzcheckStarted = false;
 const quizForm = document.getElementById('quiz');
+const progressFill = document.getElementById('progress-fill');
+const progressCount = document.getElementById('progress-count');
+const progressLabel = document.getElementById('progress-label');
+function updateQuizProgress() {
+  const completed = [
+    quizForm.querySelectorAll('input[name="goal"]:checked').length > 0,
+    !!quizForm.querySelector('input[name="overview"]:checked'),
+    quizForm.querySelectorAll('input[name="help"]:checked').length > 0
+  ].filter(Boolean).length;
+  progressFill.style.width = `${completed / 3 * 100}%`;
+  progressCount.textContent = `${completed} von 3`;
+  progressLabel.textContent = completed === 3 ? 'Alles beantwortet – bereit für deine Auswertung' : 'Dein Finanz-Check';
+}
+updateQuizProgress();
+quizForm.addEventListener('change', updateQuizProgress);
 quizForm.addEventListener('change', function(e) {
   if (!finanzcheckStarted && e.target.matches('input[type="radio"], input[type="checkbox"]')) {
     finanzcheckStarted = true;
